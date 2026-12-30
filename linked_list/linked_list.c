@@ -24,6 +24,9 @@ int bag_add(BagNode *head, int itemId, int quantity) {
     while (current->next != NULL) {
         current = current->next;  // cureent此时只想第一个元素
         if (current->itemId == itemId) {
+            if (current->quantity > INT_MAX - quantity) {
+                return 0;
+            }
             current->quantity += quantity;
             return 1;
         }
